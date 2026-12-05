@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CALCULATOR -->
+    <main id="calculatorScreen" class="calculator">
+        <header>
+            <span class="logo">CALC<span>+</span></span>
+            <span class="mode">STANDARD</span>
+        </header>
+
+        <div class="display">
+            <div id="expression">Ready</div>
+            <div id="result">0</div>
+        </div>
+
+        <div class="keypad" id="keypad">
+            <button class="utility" data-action="clear">AC</button>
+            <button class="utility" data-action="sign">+/−</button>
+            <button class="utility" data-action="percent">%</button>
+            <button class="operator" data-value="÷">÷</button>
+
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="×">×</button>
+
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button class="operator" data-value="−">−</button>
+
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button class="operator" data-value="+">+</button>
+
+            <button class="zero" data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button class="equals" data-action="equals">=</button>
+        </div>
+
+        <p class="footer">STANDARD CALCULATOR</p>
+    </main>
+
+
+    <!-- LIFETIME SCREEN (PURE BLACK + LYRICS ONLY) -->
+    <section id="musicScreen" class="music-screen">
+
+        <div class="music-content">
+            <div class="lyrics-container">
+                <p id="lyricLine" class="lyric-line"></p>
+            </div>
+        </div>
+
+        <audio id="lifetimeAudio" preload="auto">
+            <source src="assets/lifetime.mp3" type="audio/mpeg">
+        </audio>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b0e;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 25px;
+    border-radius: 25px;
+    background: #19191f;
+    border: 1px solid #33333a;
+    box-shadow: 0 20px 70px #0009;
+    transition: 0.8s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c59b79;
+}
+
+.mode {
+    color: #85858c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.display {
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-bottom: 20px;
+}
+
+#expression {
+    color: #888;
+    font-size: 16px;
+    min-height: 25px;
+}
+
+#result {
+    font-size: 55px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.keypad button {
+    height: 65px;
+    border-radius: 15px;
+    border: 1px solid #36363e;
+    background: #25252d;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.keypad button:hover {
+    background: #393942;
+}
+
+.keypad button:active {
+    transform: scale(.94);
+}
+
+.keypad .utility {
+    background: #393940;
+    color: #e1d7ce;
+}
+
+.keypad .operator {
+    background: #342b29;
+    color: #d7a783;
+}
+
+.keypad .equals {
+    background: #c59b79;
+    color: #171311;
+}
+
+.keypad .zero {
+    grid-column: span 2;
+}
+
+.footer {
+    margin-top: 22px;
+    color: #777;
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* MUSIC SCREEN */
+
+.music-screen {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+    cursor: pointer;
+}
+
+.music-screen.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.calculator.hidden {
+    opacity: 0;
+    transform: scale(.9);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.music-content {
+    width: 100%;
+    max-width: 780px;
+    text-align: center;
+}
+
+.lyrics-container {
+    min-height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lyric-line {
+    max-width: 720px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5.5vw, 44px);
+    line-height: 1.5;
+    color: #f4f0ec;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .45s ease, transform .45s ease;
+}
+
+.lyric-line.fade {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+@media (max-width: 480px) {
+    .calculator {
+        padding: 19px;
+    }
+
+    .keypad button {
+        height: 60px;
+    }
+
+    .lyrics-container {
+        min-height: 200px;
+    }
+}
